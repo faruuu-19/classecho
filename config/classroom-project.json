@@ -1,0 +1,6 @@
+{
+  "projectName": "ClassEcho",
+  "projectId": "hallowed-ray-515918-k7",
+  "apis": ["classroom.googleapis.com", "drive.googleapis.com", "gmail.googleapis.com"],
+  "developmentRedirectUri": "http://127.0.0.1:8766/google/callback"
+}

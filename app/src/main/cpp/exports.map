@@ -1,0 +1,1 @@
+{ global: Java_org_classecho_app_Asr_*; local: *; };

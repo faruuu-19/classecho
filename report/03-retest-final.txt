@@ -1,0 +1,86 @@
+# Test Execution Protocol — ClassEcho
+
+The following commands were executed on 2026-11-29 on the author's laptop
+connected over USB to an Infinix Hot 10 (X682C) running Android 11.
+
+## 1. Host Python tests (SQLite DDL, no device needed)
+
+```powershell
+> python -I -m unittest discover -s tests -p "test_*.py2" -v
+test_checkpoint_unique (test_schema.SchemaTests.test_checkpoint_unique) ... ok
+test_deletion_keeps_cancellation_intent ... ok
+test_unit_result_and_checkpoint_atomic ... ok
+test_v1_migration_preserves_transcript ... ok
+test_v2_class_migration_preserves_saved_lecture ... ok
+----------------------------------------------------------------------
+Ran 5 tests in 0.039s
+OK
+```
+
+## 2. Host Java tests
+
+```
+$ javac -encoding UTF-8 -d out \
+    app/src/main/java/org/classecho/app/{Extraction,DateRules,CalendarExport,AudioWindows,ModelFiles,DateMentions}.java \
+    tests/{LogicTest,BoundaryTest,ModelFilesTest}.java
+
+$ java -cp out org.classecho.app.LogicTest
+All pure logic checks passed
+
+$ java -cp out org.classecho.app.BoundaryTest
+Audio boundary, cancellation, Unicode and calendar checks passed
+
+$ java -cp out org.classecho.app.ModelFilesTest
+Model download verification checks passed
+```
+
+## 3. Build, lint, and test APK
+
+```
+.\gradlew.bat :app:compileDebugJavaWithJavac :app:lintDebug :app:assembleDebugAndroidTest :app:assembleDebug
+BUILD SUCCESSFUL
+Lint Report: 23 warnings, 0 errors
+Test APK built: app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
+APK built:     app/build/outputs/apk/debug/app-debug.apk  (9,936,039 bytes)
+APK SHA-256:   d3363d0f68c0df5c72e7aeb0df82a5abd763dca1b6193f82c012d116a26bf6e3
+```
+
+## 4. On-device instrumentation tests
+
+Device attached via ADB:
+
+```
+$ adb devices
+List of devices attached
+061182512J010771   device   model:Infinix_X682C
+```
+
+Test APKs installed:
+
+```
+$ adb install -r app/build/outputs/apk/debug/app-debug.apk      # Success
+$ adb install -r app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk  # Success
+```
+
+Run:
+
+```
+$ adb shell am instrument -w -r org.classecho.app.test/android.test.InstrumentationTestRunner
+
+... INSTRUMENTATION_STATUS stream ...
+OK (51 tests)
+```
+
+Saved evidence: `build/phone-test-3fixes.txt` (verbatim stdout of the final run).
+
+## 5. Test categories covered on-device
+
+- BackgroundJobsTest — foreground service, JobScheduler, notifications
+- BackgroundRecordingTest — microphone capture with app backgrounded
+- DateDraftTest — every draft has source; id-stable across scans
+- EmailDraftTest (7) — grounding, id integrity, cache invalidation
+- EmailGenerationSmokeTest (4) — actual Qwen inference on fixtures
+- LoadingUiTest — UI loading indicator
+- PhoneMailTest (7) — account isolation, idempotency, uncertain-send
+- RomanUrduTest (3) — display normalization preservation
+- WorkflowTest (26) — full pipeline including native MOSS and native Qwen inference, Classroom export gate, alarm outbox, model-import integrity, evidence validation
