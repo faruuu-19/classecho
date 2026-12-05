@@ -1,0 +1,301 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1600" height="1120" viewBox="0 0 1600 1120"
+     font-family="Segoe UI, Inter, system-ui, sans-serif"
+     font-size="14" fill="#1a2233">
+
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#3b4763"/>
+    </marker>
+    <marker id="arrowAccent" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#6a5acd"/>
+    </marker>
+    <style>
+      .title    { font-weight:600; font-size:30px; fill:#181f30; }
+      .sec      { font-weight:600; font-size:14px; fill:#6a5acd; letter-spacing:1.6px; }
+      .box      { fill:#ffffff; stroke:#c6cfdd; stroke-width:1.4; rx:10; }
+      .box-edge { fill:#ffffff; stroke:#6a5acd; stroke-width:2; rx:10; }
+      .box-native { fill:#f7f4ff; stroke:#6a5acd; stroke-width:1.4; rx:10; }
+      .box-google { fill:#eef6ff; stroke:#3a7ccc; stroke-width:1.4; rx:10; }
+      .box-review { fill:#fff7ec; stroke:#ce8c33; stroke-width:1.4; rx:10; }
+      .box-vault  { fill:#f4f6fb; stroke:#8a96ad; stroke-width:1.4; rx:10; }
+      .h        { font-weight:600; font-size:15px; }
+      .sub      { font-size:12.5px; fill:#4a5468; }
+      .mono     { font-family:Consolas,'Cascadia Code',monospace; font-size:11.5px; fill:#3a4255; }
+      .note     { fill:#6a5acd; font-size:11.5px; font-style:italic; }
+      .gate     { fill:#ce8c33; font-weight:600; font-size:11.5px; }
+      .edge-lbl { font-size:11.5px; fill:#6a5acd; }
+      .footer   { font-size:11.5px; fill:#6b7488; }
+      .tag      { font-size:10.5px; fill:#fff; font-weight:600; letter-spacing:.6px; }
+    </style>
+  </defs>
+
+
+  <rect width="1600" height="1120" fill="#f7f9fc"/>
+
+
+  <!-- ===== TITLE ===== -->
+  <text x="50" y="50" class="title">ClassEcho — System Architecture</text>
+  <text x="50" y="75" class="sub">Offline Android lecture capture → timestamped transcript → grounded notes → deadline drafts → teacher review → reminders / export</text>
+  <text x="50" y="92" class="sub">Target device: Infinix Hot 10 (X682C), arm64-v8a, 4 GB RAM. No remote inference server.</text>
+
+
+  <!-- =================================== ROW 1: CAPTURE =================================== -->
+  <text x="50" y="130" class="sec">CAPTURE &#183; FOREGROUND SERVICE &#183; PERSISTENCE</text>
+
+  <rect x="50"   y="145" width="170" height="80" class="box"/>
+  <text x="60" y="168" class="h">Microphone</text>
+  <text x="60" y="186" class="sub">speaker / room</text>
+  <text x="60" y="203" class="mono">16 kHz &#183; mono &#183; PCM</text>
+
+  <rect x="250"  y="145" width="240" height="80" class="box"/>
+  <text x="260" y="168" class="h">AudioRecord + Recorder</text>
+  <text x="260" y="186" class="sub">Captures PCM while room is talk</text>
+  <text x="260" y="203" class="mono">Foreground service (MICROPHONE)</text>
+  <text x="260" y="218" class="mono">partial wake-lock &#183; pause/resume</text>
+
+  <rect x="520"  y="145" width="240" height="80" class="box"/>
+  <text x="530" y="168" class="h">PCM part files</text>
+  <text x="530" y="186" class="sub">One per start/resume</text>
+  <text x="530" y="203" class="mono">fdatasync every 2 s</text>
+  <text x="530" y="218" class="mono">&#8776;115 MB/hour &#183; app-private</text>
+
+  <rect x="800"  y="145" width="380" height="80" class="box-vault"/>
+  <text x="810" y="168" class="h">App-private storage (no permission)</text>
+  <text x="810" y="186" class="mono">files/audio-part-&#60;id&#62;.pcm</text>
+  <text x="810" y="201" class="mono">files/models/*.gguf  &lt;- SHA-256 verified</text>
+  <text x="810" y="216" class="mono">databases/classecho.db, phone-mail.db</text>
+
+
+  <line x1="220" y1="185" x2="248" y2="185" stroke="#3b4763" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <line x1="490" y1="185" x2="518" y2="185" stroke="#3b4763" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <line x1="760" y1="185" x2="798" y2="185" stroke="#3b4763" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+
+  <!-- =================================== ROW 2: TRANSCRIBE =================================== -->
+  <text x="50" y="270" class="sec">TRANSCRIBE &#183; MOSS JNI &#183; SQLITE CHECKPOINT</text>
+
+  <rect x="50"   y="285" width="240" height="86" class="box"/>
+  <text x="60" y="308" class="h">AudioWindows</text>
+  <text x="60" y="326" class="sub">Non-overlap &lt;=30 s pcm windows</text>
+  <text x="60" y="342" class="sub">quiet-interval cuts</text>
+  <text x="60" y="358" class="sub">RMS silence skip</text>
+
+  <rect x="320"  y="285" width="240" height="86" class="box-native"/>
+  <text x="330" y="308" class="h">app/ bridge.cpp &#8596; JNI</text>
+  <text x="330" y="326" class="h" style="fill:#6a5acd;">MOSS-Transcribe-Diarize</text>
+  <text x="330" y="342" class="sub">Q4_K GGUF &#183; 535,272,448 B</text>
+  <text x="330" y="358" class="mono">English + Urdu + diarization</text>
+
+  <rect x="590"  y="285" width="280" height="86" class="box"/>
+  <text x="600" y="308" class="h">window+segments commit</text>
+  <text x="600" y="326" class="sub">Atomic transaction per window</text>
+  <text x="600" y="342" class="mono">SQLite.table window(id, state, raw_output)</text>
+  <text x="600" y="358" class="mono">table segment(text, speaker, ts, orig)</text>
+
+  <rect x="900"  y="285" width="280" height="86" class="box-vault"/>
+  <text x="910" y="308" class="h">Speaker tags</text>
+  <text x="910" y="326" class="mono">anonymous &#183; window-scoped: W4:S01</text>
+  <text x="910" y="342" class="sub">No cross-window identity claims</text>
+  <text x="910" y="358" class="sub">Evidence always retained</text>
+
+
+  <line x1="290" y1="328" x2="318" y2="328" stroke="#3b4763" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <line x1="560" y1="328" x2="588" y2="328" stroke="#3b4763" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <line x1="870" y1="328" x2="898" y2="328" stroke="#3b4763" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+
+  <!-- =================================== ROW 3: ANALYZE (LLM) =================================== -->
+  <text x="50" y="430" class="sec">NOTES &amp; DEADLINES &#183; QWEN JNI &#183; EVIDENCE GROUNDING</text>
+
+  <rect x="50"   y="445" width="240" height="86" class="box"/>
+  <text x="60" y="468" class="h">Pipeline.transcript chunks</text>
+  <text x="60" y="486" class="sub">Token-budgeted, source IDs</text>
+  <text x="60" y="502" class="mono">ctx 3072 &#183; n_predict 1024</text>
+  <text x="60" y="518" class="mono">threads 4 &#183; no repack, mmap</text>
+
+  <rect x="320"  y="445" width="240" height="86" class="box-native"/>
+  <text x="330" y="468" class="h">llm/ bridge.cpp &#8596; JNI</text>
+  <text x="330" y="486" class="h" style="fill:#6a5acd;">Qwen3.5-2B (Unsloth GGUF)</text>
+  <text x="330" y="502" class="sub">Q4_K_M &#183; 1,280,835,840 B</text>
+  <text x="330" y="518" class="mono">enable_thinking = false</text>
+
+
+  <!-- Isolation note -->
+  <text x="322" y="560" class="note">Two JNI libs have private ggml symbols</text>
+  <text x="322" y="576" class="note">(exports.map) — MOSS and llama.cpp</text>
+  <text x="322" y="592" class="note">never call each other's ggml.</text>
+
+  <rect x="590"  y="445" width="280" height="86" class="box"/>
+  <text x="600" y="468" class="h">Pipeline.validate()</text>
+  <text x="600" y="486" class="sub">Quote must appear verbatim</text>
+  <text x="600" y="502" class="sub">in cited source segment.</text>
+  <text x="600" y="518" class="sub">Bad evidence &#8594; replaced, flagged.</text>
+
+  <rect x="900"  y="445" width="280" height="86" class="box"/>
+  <text x="910" y="468" class="h">Rule-based fallback + DateRules</text>
+  <text x="910" y="486" class="mono">bilingual clause split (kal, aaj, ...)</text>
+  <text x="910" y="502" class="mono">DD-MM-YYYY / relative / Urdu</text>
+  <text x="910" y="518" class="mono">ambiguous &#8594; 2 dates for teacher to pick</text>
+
+  <line x1="290" y1="488" x2="318" y2="488" stroke="#3b4763" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <line x1="560" y1="488" x2="588" y2="488" stroke="#3b4763" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <line x1="870" y1="488" x2="898" y2="488" stroke="#3b4763" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+
+  <!-- =================================== ROW 4: REVIEW =================================== -->
+  <text x="50" y="650" class="sec">REVIEW &amp; APPROVAL &#183; NO AUTOMATIC ACTIONS</text>
+
+  <rect x="50"   y="665" width="240" height="86" class="box"/>
+  <text x="60" y="688" class="h">Draft tasks + notes</text>
+  <text x="60" y="706" class="mono">state draft|needs_recheck|stale</text>
+  <text x="60" y="722" class="mono">attached to source revision</text>
+  <text x="60" y="738" class="mono">EventDuplicates collapses repeats</text>
+
+  <rect x="320"  y="665" width="240" height="86" class="box-review"/>
+  <text x="330" y="688" class="h">Teacher in-app review</text>
+  <text x="330" y="706" class="sub">Tap suggested date &#8594; confirm or edit.</text>
+  <text x="330" y="722" class="sub">Checkbox (no reviewer name needed).</text>
+  <text x="330" y="738" class="sub">Edit cancels prior reminders.</text>
+
+  <rect x="590"  y="665" width="280" height="86" class="box-review"/>
+  <text x="600" y="688" class="h">Approval &#8594; state=approved</text>
+  <text x="600" y="706" class="sub">Source edit later &#8594; needs_recheck</text>
+  <text x="600" y="722" class="sub">Stale tasks silently excluded from</text>
+  <text x="600" y="738" class="sub">Classroom/Hotmail export, never queued.</text>
+
+  <rect x="900"  y="665" width="280" height="86" class="box-vault"/>
+  <text x="910" y="688" class="h">Privacy rule</text>
+  <text x="910" y="706" class="sub">No AI output reaches students</text>
+  <text x="910" y="722" class="sub">without a Teacher's explicit tap.</text>
+  <text x="910" y="738" class="gate">GATE: stale/conflict &#8594; refuse export</text>
+
+
+  <line x1="290" y1="708" x2="318" y2="708" stroke="#ce8c33" stroke-width="1.8" marker-end="url(#arrowAccent)"/>
+  <line x1="560" y1="708" x2="588" y2="708" stroke="#ce8c33" stroke-width="1.8" marker-end="url(#arrowAccent)"/>
+  <line x1="870" y1="708" x2="898" y2="708" stroke="#ce8c33" stroke-width="1.8" marker-end="url(#arrowAccent)"/>
+
+
+
+  <!-- =================================== ROW 5: OUTBOUND =================================== -->
+  <text x="50" y="870" class="sec">DELIVERY &#183; ON-DEVICE ALARMS &#183; OPTIONAL GOOGLE SHARE</text>
+
+  <rect x="50"   y="885" width="240" height="86" class="box"/>
+  <text x="60" y="908" class="h">Reminders + Outbox</text>
+  <text x="60" y="926" class="sub">AlarmManager &#183; deterministic PendingIntent</text>
+  <text x="60" y="942" class="mono">RTC_WAKEUP &#183; idle-capable</text>
+  <text x="60" y="958" class="mono">reconciled on launch/reboot/edit</text>
+
+  <rect x="320"  y="885" width="240" height="86" class="box"/>
+  <text x="330" y="908" class="h">Notification tap &#8594; lecture</text>
+  <text x="330" y="926" class="sub">Notification denied &#8594; blocked_permission</text>
+  <text x="330" y="942" class="sub">(task still approved)</text>
+  <text x="330" y="958" class="sub">Force-stop; alarms rearm next open.</text>
+
+  <rect x="590"  y="885" width="280" height="86" class="box-vault"/>
+  <text x="600" y="908" class="h">Exports &#183; read-only ContentProvider</text>
+  <text x="600" y="926" class="mono">.md &#183; .json &#183; .ics (calendar import)</text>
+  <text x="600" y="942" class="sub">Share sheet / Gmail, no exposing app data</text>
+  <text x="600" y="958" class="sub">Once shared, receiver's copy is independent</text>
+
+
+  <rect x="900"  y="885" width="280" height="86" class="box-google"/>
+  <text x="910" y="908" class="h">Google Classroom / Drive / Gmail</text>
+  <text x="910" y="926" class="sub">Phone-direct via Play services</text>
+  <text x="910" y="942" class="mono">OAuth Android client (package org.classecho.app)</text>
+  <text x="910" y="958" class="mono">short-lived tokens &#183; never on disk</text>
+  <text x="910" y="974" class="gate">Only after teacher preview + Send</text>
+
+
+  <line x1="290" y1="928" x2="318" y2="928" stroke="#3b4763" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <line x1="560" y1="928" x2="588" y2="928" stroke="#3b4763" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <line x1="870" y1="928" x2="898" y2="928" stroke="#3b4763" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+
+  <!-- ===== Connectors between rows: thin vertical drops to show the ===== -->
+  <!-- half-pipe: capture -> transcribe -> analyze -> review -> outbound -->
+  <path d="M 600  225 v 50"
+        stroke="#6a5acd" stroke-width="1.4" fill="none" stroke-dasharray="3,3" marker-end="url(#arrowAccent)"/>
+  <path d="M 650  371 v 64"
+        stroke="#6a5acd" stroke-width="1.4" fill="none" stroke-dasharray="3,3" marker-end="url(#arrowAccent)"/>
+  <path d="M 650  531 v 124"
+        stroke="#6a5acd" stroke-width="1.4" fill="none" stroke-dasharray="3,3" marker-end="url(#arrowAccent)"/>
+  <path d="M 650  751 v 124"
+        stroke="#6a5acd" stroke-width="1.4" fill="none" stroke-dasharray="3,3" marker-end="url(#arrowAccent)"/>
+
+
+
+  <!-- =================================== RIGHT COLUMN: VERIFICATION PANEL =================================== -->
+  <rect x="1230" y="145" width="320" height="826" rx="14" fill="#ffffff" stroke="#dfe4ee" stroke-width="1"/>
+
+  <text x="1250" y="175" class="sec">VERIFICATION MATRIX</text>
+
+
+  <!-- tests -->
+  <rect x="1250" y="195" width="280" height="150" rx="8" fill="#f4f6fb"/>
+  <text x="1260" y="218" class="h">Tests passing</text>
+  <text x="1260" y="240" class="mono">SQLite unit (Python)      5/5</text>
+  <text x="1260" y="258" class="mono">Host Java: logic          all</text>
+  <text x="1260" y="276" class="mono">Host Java: boundary       all</text>
+  <text x="1260" y="294" class="mono">Host Java: model-integrity all</text>
+  <text x="1260" y="315" class="h" style="fill:#1a7e48;">On-device instrumentation  51/51</text>
+  <text x="1260" y="333" class="sub">Android Lint              0 errors</text>
+
+  <!-- model pins -->
+  <rect x="1250" y="360" width="280" height="200" rx="8" fill="#f7f4ff"/>
+  <text x="1260" y="383" class="h">Pinned models</text>
+  <text x="1260" y="403" class="mono">moss-transcribe-diarize Q4_K</text>
+  <text x="1260" y="420" class="mono">  bytes: 535,272,448</text>
+  <text x="1260" y="436" class="mono">  SHA-256 verified</text>
+  <text x="1260" y="452" class="mono">  runtime: MOSS pinned commit</text>
+  <text x="1260" y="476" class="mono">qwen3.5-2b (Unsloth) Q4_K_M</text>
+  <text x="1260" y="493" class="mono">  bytes: 1,280,835,840</text>
+  <text x="1260" y="509" class="mono">  SHA-256 verified</text>
+  <text x="1260" y="525" class="mono">  threads=4, ctx=3072</text>
+  <text x="1260" y="541" class="mono">  grammar-constrained JSON</text>
+
+  <!-- performance -->
+  <rect x="1250" y="575" width="280" height="170" rx="8" fill="#fff7ec"/>
+  <text x="1260" y="598" class="h">Measured (28 s clip)</text>
+  <text x="1260" y="620" class="mono">MOSS load          3.8 s</text>
+  <text x="1260" y="638" class="mono">MOSS inference     ~252 s</text>
+  <text x="1260" y="656" class="mono">   &#8776; 8.9&#215; real-time</text>
+  <text x="1260" y="674" class="mono">Qwen load          ~4 s</text>
+  <text x="1260" y="692" class="mono">Qwen single-chunk  ~96 s</text>
+  <text x="1260" y="714" class="sub">functional measure, not an</text>
+  <text x="1260" y="730" class="sub">accuracy benchmark.</text>
+
+
+  <!-- privacy -->
+  <rect x="1250" y="760" width="280" height="200" rx="8" fill="#eef6ff"/>
+  <text x="1260" y="783" class="h">Privacy invariants</text>
+  <text x="1260" y="803" class="sub">1. No inference ever leaves the phone.</text>
+  <text x="1260" y="821" class="sub">2. Audio/transcripts stay in app-</text>
+  <text x="1260" y="837" class="sub">   private storage (no permission).</text>
+  <text x="1260" y="855" class="sub">3. AI output never auto-shares.</text>
+  <text x="1260" y="873" class="sub">4. Stale draft &#8594; export refused.</text>
+  <text x="1260" y="891" class="sub">5. Google tokens memory-only.</text>
+  <text x="1260" y="909" class="sub">6. Export receiver owns its copy.</text>
+  <text x="1260" y="927" class="sub">7. Test DBs isolated from user's.</text>
+  <text x="1260" y="945" class="sub">8. SHA-256 check on model install.</text>
+
+
+  <!-- ===== FOOTER ===== -->
+  <line x1="50" y1="1000" x2="1550" y2="1000" stroke="#dfe4ee"/>
+  <text x="50" y="1026" class="footer">Repository: github.com/faruuu-19/classecho     •     APK: https://classecho-download.vercel.app     •     SHA-256 d3363d0f...a26bf6e3</text>
+  <text x="50" y="1046" class="footer">Stack: Android native Java + JNI (MOSS via app/, Qwen via llm/; private ggml symbols) + SQLite + AlarmManager + Google Play services (optional cloud only on explicit teacher Send).</text>
+  <text x="50" y="1066" class="footer">Build: target SDK 36, NDK 27.1.12297006, ARMv8.2 + fp16 + dotprod for Infinix X682C (portable arm64-v8a via config/android-cpu.cmake).</text>
+
+
+  <!-- small legend on left edge -->
+  <rect x="50" y="995" width="14" height="14" rx="3" fill="#fff7ec" stroke="#ce8c33"/>
+  <text x="70" y="1006" class="footer">teacher review gate</text>
+  <rect x="170" y="995" width="14" height="14" rx="3" fill="#f7f4ff" stroke="#6a5acd"/>
+  <text x="190" y="1006" class="footer">JNI/native on-device</text>
+  <rect x="330" y="995" width="14" height="14" rx="3" fill="#eef6ff" stroke="#3a7ccc"/>
+  <text x="350" y="1006" class="footer">optional cloud (after Send)</text>
+
+</svg>

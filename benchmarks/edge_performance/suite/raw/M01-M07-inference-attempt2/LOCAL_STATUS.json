@@ -1,0 +1,14 @@
+{
+  "case": "M01-M07-inference",
+  "status": {
+    "status": "passed",
+    "attempt": 2,
+    "host_seconds": 401.0532443523407,
+    "device_returncode": 0,
+    "missing_ids": [],
+    "reason": "",
+    "raw": "raw/M01-M07-inference-attempt2"
+  },
+  "console_log_preserved": true,
+  "progress_pull_returncode": 0
+}

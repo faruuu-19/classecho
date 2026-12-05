@@ -1,0 +1,11 @@
+BENCHMARK_PROCESS 8109 durations repeat=1
+[mt I] CPU threads: 4
+[mt I] backend: CPU
+[mt I] loaded /data/local/tmp/classecho-edge-performance/moss-transcribe-q4_k.gguf: 684 tensors, 47 kv (backend=CPU)
+METRIC {"id":"L02","group":"moss","stage":"model_load","repeat":1,"elapsed_ms":697.485,"pid":8109,"rss_bytes":630919168,"native_heap_bytes":548607232,"peak_rss_bytes":630919168,"peak_native_heap_bytes":548607232,"available_system_ram_bytes":2705371136}
+[mt I] Tokenizer: loaded 151672 tokens, 151387 merges, 17 special
+METRIC {"audio_seconds":30,"requested_threads":4,"real_time_factor":7.751767474833334,"segments":7,"id":"L07","group":"moss","stage":"transcription","repeat":1,"elapsed_ms":232553.024245,"pid":8109,"rss_bytes":810082304,"native_heap_bytes":758452936,"peak_rss_bytes":1004023808,"peak_native_heap_bytes":2145000520,"available_system_ram_bytes":2531778560}
+METRIC {"id":"L10","group":"moss","stage":"model_unload","repeat":1,"elapsed_ms":117.284,"pid":8109,"rss_bytes":97013760,"native_heap_bytes":10524056,"peak_rss_bytes":1004023808,"peak_native_heap_bytes":2145000520,"available_system_ram_bytes":3244535808}
+BENCHMARK_SUCCESS {"group":"durations","repeat":1}
+METRIC {"id":"BENCHMARK_COMPLETE","group":"metadata","stage":"end","repeat":1,"elapsed_ms":233380.497629,"pid":8109,"rss_bytes":97013760,"native_heap_bytes":10530680,"peak_rss_bytes":1004023808,"peak_native_heap_bytes":2145000520,"available_system_ram_bytes":3244535808}
+BENCHMARK_COMPLETE pid=8109

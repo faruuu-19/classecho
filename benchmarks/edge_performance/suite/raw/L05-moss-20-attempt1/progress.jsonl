@@ -1,0 +1,2 @@
+{"time":1.03155563587301E8,"event":"BENCHMARK_FAILURE","value":"{\"error\":\"java.lang.IllegalArgumentException: Duration cases are 5, 10, 15, 25, 30 seconds; 30 seconds \\\/ 2 threads is L08\"}"}
+{"time":1.03155564972301E8,"event":"METRIC","value":"{\"id\":\"BENCHMARK_COMPLETE\",\"group\":\"metadata\",\"stage\":\"end\",\"repeat\":1,\"elapsed_ms\":1.605231,\"pid\":5460,\"rss_bytes\":93294592,\"native_heap_bytes\":2603264,\"peak_rss_bytes\":93294592,\"peak_native_heap_bytes\":2603264,\"available_system_ram_bytes\":3229405184}"}

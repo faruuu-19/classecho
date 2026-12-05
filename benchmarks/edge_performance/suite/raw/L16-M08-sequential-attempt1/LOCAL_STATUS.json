@@ -1,0 +1,14 @@
+{
+  "case": "L16-M08-sequential",
+  "status": {
+    "status": "passed",
+    "attempt": 1,
+    "host_seconds": 1219.8165998458862,
+    "device_returncode": 0,
+    "missing_ids": [],
+    "reason": "",
+    "raw": "raw/L16-M08-sequential-attempt1"
+  },
+  "console_log_preserved": true,
+  "progress_pull_returncode": 0
+}

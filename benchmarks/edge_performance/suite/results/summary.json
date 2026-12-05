@@ -1,0 +1,631 @@
+{
+  "raw_event_count": 79,
+  "primary_event_count": 28,
+  "memory_sample_count": 3010,
+  "bandwidth_iteration_count": 9,
+  "benchmark_observations": [
+    {
+      "id": "L01",
+      "observation_count": 1,
+      "mean_elapsed_ms": 42.532616,
+      "min_elapsed_ms": 42.532616,
+      "max_elapsed_ms": 42.532616,
+      "sample_standard_deviation_ms": null,
+      "mean_rss_bytes": 94814208.0,
+      "mean_native_heap_bytes": 2810128.0,
+      "stage": [
+        "audio_window_creation"
+      ],
+      "group": [
+        "moss"
+      ]
+    },
+    {
+      "id": "L02",
+      "observation_count": 1,
+      "mean_elapsed_ms": 723.724846,
+      "min_elapsed_ms": 723.724846,
+      "max_elapsed_ms": 723.724846,
+      "sample_standard_deviation_ms": null,
+      "mean_rss_bytes": 632057856.0,
+      "mean_native_heap_bytes": 548607248.0,
+      "stage": [
+        "model_load"
+      ],
+      "group": [
+        "moss"
+      ]
+    },
+    {
+      "id": "L03",
+      "observation_count": 1,
+      "mean_elapsed_ms": 73547.150774,
+      "min_elapsed_ms": 73547.150774,
+      "max_elapsed_ms": 73547.150774,
+      "sample_standard_deviation_ms": null,
+      "mean_rss_bytes": 816689152.0,
+      "mean_native_heap_bytes": 757886016.0,
+      "audio_seconds": [
+        5
+      ],
+      "requested_threads": [
+        4
+      ],
+      "segments": [
+        1
+      ],
+      "stage": [
+        "transcription"
+      ],
+      "group": [
+        "moss"
+      ]
+    },
+    {
+      "id": "L04",
+      "observation_count": 1,
+      "mean_elapsed_ms": 95622.924852,
+      "min_elapsed_ms": 95622.924852,
+      "max_elapsed_ms": 95622.924852,
+      "sample_standard_deviation_ms": null,
+      "mean_rss_bytes": 818675712.0,
+      "mean_native_heap_bytes": 758257736.0,
+      "audio_seconds": [
+        10
+      ],
+      "requested_threads": [
+        4
+      ],
+      "segments": [
+        4
+      ],
+      "stage": [
+        "transcription"
+      ],
+      "group": [
+        "moss"
+      ]
+    },
+    {
+      "id": "L05",
+      "observation_count": 1,
+      "mean_elapsed_ms": 159181.815625,
+      "min_elapsed_ms": 159181.815625,
+      "max_elapsed_ms": 159181.815625,
+      "sample_standard_deviation_ms": null,
+      "mean_rss_bytes": 797278208.0,
+      "mean_native_heap_bytes": 759387344.0,
+      "audio_seconds": [
+        20
+      ],
+      "requested_threads": [
+        4
+      ],
+      "segments": [
+        6
+      ],
+      "stage": [
+        "transcription"
+      ],
+      "group": [
+        "moss"
+      ]
+    },
+    {
+      "id": "L06",
+      "observation_count": 1,
+      "mean_elapsed_ms": 202223.147089,
+      "min_elapsed_ms": 202223.147089,
+      "max_elapsed_ms": 202223.147089,
+      "sample_standard_deviation_ms": null,
+      "mean_rss_bytes": 809099264.0,
+      "mean_native_heap_bytes": 757919640.0,
+      "audio_seconds": [
+        25
+      ],
+      "requested_threads": [
+        4
+      ],
+      "segments": [
+        7
+      ],
+      "stage": [
+        "transcription"
+      ],
+      "group": [
+        "moss"
+      ]
+    },
+    {
+      "id": "L07",
+      "observation_count": 1,
+      "mean_elapsed_ms": 232553.024245,
+      "min_elapsed_ms": 232553.024245,
+      "max_elapsed_ms": 232553.024245,
+      "sample_standard_deviation_ms": null,
+      "mean_rss_bytes": 810082304.0,
+      "mean_native_heap_bytes": 758452936.0,
+      "audio_seconds": [
+        30
+      ],
+      "requested_threads": [
+        4
+      ],
+      "segments": [
+        7
+      ],
+      "stage": [
+        "transcription"
+      ],
+      "group": [
+        "moss"
+      ]
+    },
+    {
+      "id": "L08",
+      "observation_count": 1,
+      "mean_elapsed_ms": 234052.907091,
+      "min_elapsed_ms": 234052.907091,
+      "max_elapsed_ms": 234052.907091,
+      "sample_standard_deviation_ms": null,
+      "mean_rss_bytes": 810127360.0,
+      "mean_native_heap_bytes": 758493704.0,
+      "audio_seconds": [
+        30
+      ],
+      "requested_threads": [
+        2
+      ],
+      "segments": [
+        7
+      ],
+      "stage": [
+        "transcription"
+      ],
+      "group": [
+        "moss"
+      ]
+    },
+    {
+      "id": "L09",
+      "observation_count": 1,
+      "mean_elapsed_ms": 115450.711084,
+      "min_elapsed_ms": 115450.711084,
+      "max_elapsed_ms": 115450.711084,
+      "sample_standard_deviation_ms": null,
+      "mean_rss_bytes": 819154944.0,
+      "mean_native_heap_bytes": 758601840.0,
+      "audio_seconds": [
+        15
+      ],
+      "requested_threads": [
+        4
+      ],
+      "segments": [
+        4
+      ],
+      "stage": [
+        "transcription"
+      ],
+      "group": [
+        "moss"
+      ]
+    },
+    {
+      "id": "L10",
+      "observation_count": 1,
+      "mean_elapsed_ms": 86.373,
+      "min_elapsed_ms": 86.373,
+      "max_elapsed_ms": 86.373,
+      "sample_standard_deviation_ms": null,
+      "mean_rss_bytes": 93859840.0,
+      "mean_native_heap_bytes": 2240216.0,
+      "stage": [
+        "model_unload"
+      ],
+      "group": [
+        "moss"
+      ]
+    },
+    {
+      "id": "L11",
+      "observation_count": 1,
+      "mean_elapsed_ms": 4291.032385,
+      "min_elapsed_ms": 4291.032385,
+      "max_elapsed_ms": 4291.032385,
+      "sample_standard_deviation_ms": null,
+      "mean_rss_bytes": 1427963904.0,
+      "mean_native_heap_bytes": 66105936.0,
+      "stage": [
+        "model_load"
+      ],
+      "group": [
+        "qwen"
+      ]
+    },
+    {
+      "id": "L12",
+      "observation_count": 1,
+      "mean_elapsed_ms": 170295.38678,
+      "min_elapsed_ms": 170295.38678,
+      "max_elapsed_ms": 170295.38678,
+      "sample_standard_deviation_ms": null,
+      "mean_rss_bytes": 1435197440.0,
+      "mean_native_heap_bytes": 70124304.0,
+      "stage": [
+        "notes_and_deadline_extraction"
+      ],
+      "group": [
+        "qwen"
+      ],
+      "sessionCalls": [
+        1
+      ],
+      "sessionInputTokens": [
+        455
+      ],
+      "sessionOutputTokens": [
+        284
+      ],
+      "sessionGenerationMs": [
+        0
+      ],
+      "sessionTotalGenerationMs": [
+        170226.366472
+      ]
+    },
+    {
+      "id": "L13",
+      "observation_count": 1,
+      "mean_elapsed_ms": 170296.729549,
+      "min_elapsed_ms": 170296.729549,
+      "max_elapsed_ms": 170296.729549,
+      "sample_standard_deviation_ms": null,
+      "mean_rss_bytes": 1435197440.0,
+      "mean_native_heap_bytes": 70129040.0,
+      "stage": [
+        "deadline_extraction_shared_with_L12"
+      ],
+      "group": [
+        "qwen"
+      ],
+      "sessionCalls": [
+        1
+      ],
+      "sessionInputTokens": [
+        455
+      ],
+      "sessionOutputTokens": [
+        284
+      ],
+      "sessionGenerationMs": [
+        0
+      ],
+      "sessionTotalGenerationMs": [
+        170226.366472
+      ]
+    },
+    {
+      "id": "L14",
+      "observation_count": 1,
+      "mean_elapsed_ms": 103893.034237,
+      "min_elapsed_ms": 103893.034237,
+      "max_elapsed_ms": 103893.034237,
+      "sample_standard_deviation_ms": null,
+      "mean_rss_bytes": 1425108992.0,
+      "mean_native_heap_bytes": 68832424.0,
+      "stage": [
+        "email_generation"
+      ],
+      "group": [
+        "qwen"
+      ],
+      "sessionCalls": [
+        3
+      ],
+      "sessionInputTokens": [
+        906
+      ],
+      "sessionOutputTokens": [
+        412
+      ],
+      "sessionGenerationMs": [
+        0
+      ],
+      "sessionTotalGenerationMs": [
+        274071.536401
+      ]
+    },
+    {
+      "id": "L15",
+      "observation_count": 1,
+      "mean_elapsed_ms": 264.216923,
+      "min_elapsed_ms": 264.216923,
+      "max_elapsed_ms": 264.216923,
+      "sample_standard_deviation_ms": null,
+      "mean_rss_bytes": 95670272.0,
+      "mean_native_heap_bytes": 7280216.0,
+      "stage": [
+        "model_unload"
+      ],
+      "group": [
+        "qwen"
+      ]
+    },
+    {
+      "id": "L16",
+      "observation_count": 3,
+      "mean_elapsed_ms": 405906.74923,
+      "min_elapsed_ms": 400271.421255,
+      "max_elapsed_ms": 410476.843333,
+      "sample_standard_deviation_ms": 5185.431741820032,
+      "mean_rss_bytes": 53174272.0,
+      "mean_native_heap_bytes": 16582842.666666666,
+      "audio_seconds": [
+        30,
+        30,
+        30
+      ],
+      "stage": [
+        "complete_30_second_audio",
+        "complete_30_second_audio",
+        "complete_30_second_audio"
+      ],
+      "group": [
+        "pipeline",
+        "pipeline",
+        "pipeline"
+      ]
+    },
+    {
+      "id": "M01",
+      "observation_count": 1,
+      "mean_elapsed_ms": 0.677846,
+      "min_elapsed_ms": 0.677846,
+      "max_elapsed_ms": 0.677846,
+      "sample_standard_deviation_ms": null,
+      "mean_rss_bytes": 91705344.0,
+      "mean_native_heap_bytes": 2610608.0,
+      "stage": [
+        "baseline"
+      ],
+      "group": [
+        "memory"
+      ]
+    },
+    {
+      "id": "M02",
+      "observation_count": 1,
+      "mean_elapsed_ms": 741.554077,
+      "min_elapsed_ms": 741.554077,
+      "max_elapsed_ms": 741.554077,
+      "sample_standard_deviation_ms": null,
+      "mean_rss_bytes": 631025664.0,
+      "mean_native_heap_bytes": 548621440.0,
+      "stage": [
+        "moss_loaded"
+      ],
+      "group": [
+        "memory"
+      ]
+    },
+    {
+      "id": "M03",
+      "observation_count": 1,
+      "mean_elapsed_ms": 227189.793245,
+      "min_elapsed_ms": 227189.793245,
+      "max_elapsed_ms": 227189.793245,
+      "sample_standard_deviation_ms": null,
+      "mean_rss_bytes": 810053632.0,
+      "mean_native_heap_bytes": 758423096.0,
+      "stage": [
+        "moss_inference"
+      ],
+      "group": [
+        "memory"
+      ]
+    },
+    {
+      "id": "M04",
+      "observation_count": 1,
+      "mean_elapsed_ms": 111.201615,
+      "min_elapsed_ms": 111.201615,
+      "max_elapsed_ms": 111.201615,
+      "sample_standard_deviation_ms": null,
+      "mean_rss_bytes": 96768000.0,
+      "mean_native_heap_bytes": 10502264.0,
+      "stage": [
+        "moss_unloaded"
+      ],
+      "group": [
+        "memory"
+      ]
+    },
+    {
+      "id": "M05",
+      "observation_count": 1,
+      "mean_elapsed_ms": 3507.693539,
+      "min_elapsed_ms": 3507.693539,
+      "max_elapsed_ms": 3507.693539,
+      "sample_standard_deviation_ms": null,
+      "mean_rss_bytes": 1431318528.0,
+      "mean_native_heap_bytes": 74148384.0,
+      "stage": [
+        "qwen_loaded"
+      ],
+      "group": [
+        "memory"
+      ]
+    },
+    {
+      "id": "M06",
+      "observation_count": 1,
+      "mean_elapsed_ms": 168106.898394,
+      "min_elapsed_ms": 168106.898394,
+      "max_elapsed_ms": 168106.898394,
+      "sample_standard_deviation_ms": null,
+      "mean_rss_bytes": 1428721664.0,
+      "mean_native_heap_bytes": 77560200.0,
+      "stage": [
+        "qwen_inference"
+      ],
+      "group": [
+        "memory"
+      ]
+    },
+    {
+      "id": "M07",
+      "observation_count": 1,
+      "mean_elapsed_ms": 286.700616,
+      "min_elapsed_ms": 286.700616,
+      "max_elapsed_ms": 286.700616,
+      "sample_standard_deviation_ms": null,
+      "mean_rss_bytes": 99299328.0,
+      "mean_native_heap_bytes": 16597328.0,
+      "stage": [
+        "qwen_unloaded"
+      ],
+      "group": [
+        "memory"
+      ]
+    },
+    {
+      "id": "M08",
+      "observation_count": 3,
+      "mean_elapsed_ms": 0.38523100000000005,
+      "min_elapsed_ms": 0.383077,
+      "max_elapsed_ms": 0.388616,
+      "sample_standard_deviation_ms": 0.002967600208923036,
+      "mean_rss_bytes": 53174272.0,
+      "mean_native_heap_bytes": 16604426.666666666,
+      "stage": [
+        "sequentially_completed_pipeline_1",
+        "sequentially_completed_pipeline_2",
+        "sequentially_completed_pipeline_3"
+      ],
+      "group": [
+        "memory",
+        "memory",
+        "memory"
+      ]
+    }
+  ],
+  "status": {
+    "L01-prepare": {
+      "status": "passed",
+      "attempt": 1,
+      "device_returncode": 0,
+      "missing_ids": [],
+      "raw": "raw/L01-prepare-attempt1",
+      "retention_reason": "Device succeeded. Host runner initially rejected valid console data due to a JSONL parser error; raw console retained."
+    },
+    "L02-L10-moss-lifecycle": {
+      "status": "passed",
+      "attempt": 3,
+      "host_seconds": 1.6547973155975342,
+      "device_returncode": 0,
+      "missing_ids": [],
+      "reason": "",
+      "raw": "raw/L02-L10-moss-lifecycle-attempt3"
+    },
+    "L03-moss-05": {
+      "status": "passed",
+      "attempt": 1,
+      "host_seconds": 75.78263092041016,
+      "device_returncode": 0,
+      "missing_ids": [],
+      "reason": "",
+      "raw": "raw/L03-moss-05-attempt1"
+    },
+    "L04-moss-10": {
+      "status": "passed",
+      "attempt": 1,
+      "host_seconds": 97.31789755821228,
+      "device_returncode": 0,
+      "missing_ids": [],
+      "reason": "",
+      "raw": "raw/L04-moss-10-attempt1"
+    },
+    "L09-moss-15": {
+      "status": "passed",
+      "attempt": 1,
+      "host_seconds": 117.16224884986877,
+      "device_returncode": 0,
+      "missing_ids": [],
+      "reason": "",
+      "raw": "raw/L09-moss-15-attempt1"
+    },
+    "L05-moss-20": {
+      "status": "passed",
+      "attempt": 2,
+      "host_seconds": 161.1671280860901,
+      "device_returncode": 0,
+      "missing_ids": [],
+      "reason": "",
+      "raw": "raw/L05-moss-20-attempt2"
+    },
+    "L06-moss-25": {
+      "status": "passed",
+      "attempt": 1,
+      "host_seconds": 205.45264768600464,
+      "device_returncode": 0,
+      "missing_ids": [],
+      "reason": "",
+      "raw": "raw/L06-moss-25-attempt1"
+    },
+    "L07-moss-30": {
+      "status": "passed",
+      "attempt": 1,
+      "host_seconds": 234.65349102020264,
+      "device_returncode": 0,
+      "missing_ids": [],
+      "reason": "",
+      "raw": "raw/L07-moss-30-attempt1"
+    },
+    "L08-moss-30-threads-2": {
+      "status": "passed",
+      "attempt": 1,
+      "host_seconds": 236.18211722373962,
+      "device_returncode": 0,
+      "missing_ids": [],
+      "reason": "",
+      "raw": "raw/L08-moss-30-threads-2-attempt1"
+    },
+    "L11-L15-qwen": {
+      "status": "passed",
+      "attempt": 1,
+      "host_seconds": 279.75953578948975,
+      "device_returncode": 0,
+      "missing_ids": [],
+      "reason": "",
+      "raw": "raw/L11-L15-qwen-attempt1"
+    },
+    "M01-M07-inference": {
+      "status": "passed",
+      "attempt": 2,
+      "host_seconds": 401.0532443523407,
+      "device_returncode": 0,
+      "missing_ids": [],
+      "reason": "",
+      "raw": "raw/M01-M07-inference-attempt2"
+    },
+    "L16-M08-sequential": {
+      "status": "passed",
+      "attempt": 1,
+      "host_seconds": 1219.8165998458862,
+      "device_returncode": 0,
+      "missing_ids": [],
+      "reason": "",
+      "raw": "raw/L16-M08-sequential-attempt1"
+    },
+    "B01-B03-bandwidth": {
+      "status": "passed",
+      "attempt": 1,
+      "host_seconds": 2.276045799255371,
+      "device_returncode": 0,
+      "missing_ids": [],
+      "reason": "",
+      "raw": "raw/B01-B03-bandwidth-attempt1"
+    }
+  }
+}

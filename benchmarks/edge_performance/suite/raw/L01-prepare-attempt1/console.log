@@ -1,0 +1,5 @@
+BENCHMARK_PROCESS 2916 prepare repeat=1
+METRIC {"window_count":3,"input_bytes":1920000,"id":"L01","group":"moss","stage":"audio_window_creation","repeat":1,"elapsed_ms":42.532616,"pid":2916,"rss_bytes":94814208,"native_heap_bytes":2810128,"peak_rss_bytes":94814208,"peak_native_heap_bytes":2810128,"available_system_ram_bytes":3241353216}
+BENCHMARK_SUCCESS {"group":"prepare","repeat":1}
+METRIC {"id":"BENCHMARK_COMPLETE","group":"metadata","stage":"end","repeat":1,"elapsed_ms":45.257846,"pid":2916,"rss_bytes":94814208,"native_heap_bytes":2855696,"peak_rss_bytes":94814208,"peak_native_heap_bytes":2855696,"available_system_ram_bytes":3241353216}
+BENCHMARK_COMPLETE pid=2916

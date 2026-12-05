@@ -1,0 +1,10 @@
+attempt,case,checksum,counted_bytes_per_iteration,gbps,id,iteration,operation
+1,B01-B03-bandwidth,8773156895595659906,134217728,9.631859,B01,1,sequential_read
+1,B01-B03-bandwidth,8773156895595659906,134217728,9.70855,B01,2,sequential_read
+1,B01-B03-bandwidth,8773156895595659906,134217728,9.745424,B01,3,sequential_read
+1,B01-B03-bandwidth,8773156895595659906,134217728,12.355056,B02,1,sequential_fill
+1,B01-B03-bandwidth,8773156895595659906,134217728,12.39059,B02,2,sequential_fill
+1,B01-B03-bandwidth,8773156895595659906,134217728,12.367668,B02,3,sequential_fill
+1,B01-B03-bandwidth,8773156895595659906,268435456,11.080083,B03,1,sequential_copy_read_plus_write
+1,B01-B03-bandwidth,8773156895595659906,268435456,11.142526,B03,2,sequential_copy_read_plus_write
+1,B01-B03-bandwidth,8773156895595659906,268435456,11.156811,B03,3,sequential_copy_read_plus_write

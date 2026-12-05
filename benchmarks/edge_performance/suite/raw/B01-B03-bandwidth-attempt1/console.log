@@ -1,0 +1,5 @@
+BENCHMARK_PROCESS 23814 bandwidth repeat=1
+BANDWIDTH {"buffer_bytes":134217728,"gbps":[9.631859,9.70855,9.745424,12.355056,12.39059,12.367668,11.080083,11.142526,11.156811],"results":[{"id":"B01","operation":"sequential_read","counted_bytes_per_iteration":134217728,"gbps":[9.631859,9.70855,9.745424]},{"id":"B02","operation":"sequential_fill","counted_bytes_per_iteration":134217728,"gbps":[12.355056,12.39059,12.367668]},{"id":"B03","operation":"sequential_copy_read_plus_write","counted_bytes_per_iteration":268435456,"gbps":[11.080083,11.142526,11.156811]}],"checksum":"8773156895595659906"}
+BENCHMARK_SUCCESS {"group":"bandwidth","repeat":1}
+METRIC {"id":"BENCHMARK_COMPLETE","group":"metadata","stage":"end","repeat":1,"elapsed_ms":322.792231,"pid":23814,"rss_bytes":94347264,"native_heap_bytes":2668592,"peak_rss_bytes":94347264,"peak_native_heap_bytes":2668592,"available_system_ram_bytes":3252551680}
+BENCHMARK_COMPLETE pid=23814

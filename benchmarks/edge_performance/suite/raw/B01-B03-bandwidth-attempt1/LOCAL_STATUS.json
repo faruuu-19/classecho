@@ -1,0 +1,14 @@
+{
+  "case": "B01-B03-bandwidth",
+  "status": {
+    "status": "passed",
+    "attempt": 1,
+    "host_seconds": 2.276045799255371,
+    "device_returncode": 0,
+    "missing_ids": [],
+    "reason": "",
+    "raw": "raw/B01-B03-bandwidth-attempt1"
+  },
+  "console_log_preserved": true,
+  "progress_pull_returncode": 0
+}

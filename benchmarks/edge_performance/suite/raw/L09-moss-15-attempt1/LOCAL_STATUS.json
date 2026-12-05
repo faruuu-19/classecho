@@ -1,0 +1,14 @@
+{
+  "case": "L09-moss-15",
+  "status": {
+    "status": "passed",
+    "attempt": 1,
+    "host_seconds": 117.16224884986877,
+    "device_returncode": 0,
+    "missing_ids": [],
+    "reason": "",
+    "raw": "raw/L09-moss-15-attempt1"
+  },
+  "console_log_preserved": true,
+  "progress_pull_returncode": 0
+}

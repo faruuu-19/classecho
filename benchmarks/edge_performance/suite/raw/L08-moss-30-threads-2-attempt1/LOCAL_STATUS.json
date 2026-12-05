@@ -1,0 +1,14 @@
+{
+  "case": "L08-moss-30-threads-2",
+  "status": {
+    "status": "passed",
+    "attempt": 1,
+    "host_seconds": 236.18211722373962,
+    "device_returncode": 0,
+    "missing_ids": [],
+    "reason": "",
+    "raw": "raw/L08-moss-30-threads-2-attempt1"
+  },
+  "console_log_preserved": true,
+  "progress_pull_returncode": 0
+}

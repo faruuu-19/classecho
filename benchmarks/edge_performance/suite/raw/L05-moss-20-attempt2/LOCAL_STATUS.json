@@ -1,0 +1,14 @@
+{
+  "case": "L05-moss-20",
+  "status": {
+    "status": "passed",
+    "attempt": 2,
+    "host_seconds": 161.1671280860901,
+    "device_returncode": 0,
+    "missing_ids": [],
+    "reason": "",
+    "raw": "raw/L05-moss-20-attempt2"
+  },
+  "console_log_preserved": true,
+  "progress_pull_returncode": 0
+}

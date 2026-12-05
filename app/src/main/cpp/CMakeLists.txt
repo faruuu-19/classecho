@@ -22,4 +22,7 @@ target_include_directories(moss PUBLIC ${MOSS}/include ${MOSS}/src ${MOSS}/third
 target_link_libraries(moss PUBLIC ggml)
 add_library(classecho SHARED bridge.cpp)
 target_link_libraries(classecho moss android log)
+if(CLASSECHO_BENCHMARK)
+    target_sources(classecho PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/../../debug/cpp/bandwidth_benchmark.cpp)
+endif()
 target_link_options(classecho PRIVATE "-Wl,--version-script=${CMAKE_CURRENT_SOURCE_DIR}/exports.map" "-Wl,-Bsymbolic")

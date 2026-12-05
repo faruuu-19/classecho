@@ -1,0 +1,10 @@
+{
+  "apk_sha256": "491e7a7790b3dc8317c1c26bc491a170cb28b30a4c4d02cca220e016424a134d",
+  "fixture_sha256": "d90f890974e39726f5843340526bd54c205599354d34f16623aa68af0da810cd",
+  "performance_sources": {
+    "app/src/debug/java/org/classecho/app/EdgePerformance.java": "9dd0ad3d8b0c1f58b0739988ce90c0bf5478db4b2e18f30cf0f9480fefdaefd1",
+    "llm/src/main/cpp/bridge.cpp": "c73cb9b124a1778315584bbeddc92c7e260623d56bcc005b7e745c3a57483d62",
+    "app/src/main/cpp/bridge.cpp": "e092c2d21be158d283c8f00ea8ace3d4c65e5cc839551b4027cb908259096518",
+    "app/src/debug/cpp/bandwidth_benchmark.cpp": "183f56d74bfb43213a5ef17664170e478daaa004048226d5048cde4dacd7a659"
+  }
+}

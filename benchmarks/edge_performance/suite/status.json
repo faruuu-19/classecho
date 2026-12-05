@@ -1,0 +1,118 @@
+{
+  "L01-prepare": {
+    "status": "passed",
+    "attempt": 1,
+    "device_returncode": 0,
+    "missing_ids": [],
+    "raw": "raw/L01-prepare-attempt1",
+    "retention_reason": "Device succeeded. Host runner initially rejected valid console data due to a JSONL parser error; raw console retained."
+  },
+  "L02-L10-moss-lifecycle": {
+    "status": "passed",
+    "attempt": 3,
+    "host_seconds": 1.6547973155975342,
+    "device_returncode": 0,
+    "missing_ids": [],
+    "reason": "",
+    "raw": "raw/L02-L10-moss-lifecycle-attempt3"
+  },
+  "L03-moss-05": {
+    "status": "passed",
+    "attempt": 1,
+    "host_seconds": 75.78263092041016,
+    "device_returncode": 0,
+    "missing_ids": [],
+    "reason": "",
+    "raw": "raw/L03-moss-05-attempt1"
+  },
+  "L04-moss-10": {
+    "status": "passed",
+    "attempt": 1,
+    "host_seconds": 97.31789755821228,
+    "device_returncode": 0,
+    "missing_ids": [],
+    "reason": "",
+    "raw": "raw/L04-moss-10-attempt1"
+  },
+  "L09-moss-15": {
+    "status": "passed",
+    "attempt": 1,
+    "host_seconds": 117.16224884986877,
+    "device_returncode": 0,
+    "missing_ids": [],
+    "reason": "",
+    "raw": "raw/L09-moss-15-attempt1"
+  },
+  "L05-moss-20": {
+    "status": "passed",
+    "attempt": 2,
+    "host_seconds": 161.1671280860901,
+    "device_returncode": 0,
+    "missing_ids": [],
+    "reason": "",
+    "raw": "raw/L05-moss-20-attempt2"
+  },
+  "L06-moss-25": {
+    "status": "passed",
+    "attempt": 1,
+    "host_seconds": 205.45264768600464,
+    "device_returncode": 0,
+    "missing_ids": [],
+    "reason": "",
+    "raw": "raw/L06-moss-25-attempt1"
+  },
+  "L07-moss-30": {
+    "status": "passed",
+    "attempt": 1,
+    "host_seconds": 234.65349102020264,
+    "device_returncode": 0,
+    "missing_ids": [],
+    "reason": "",
+    "raw": "raw/L07-moss-30-attempt1"
+  },
+  "L08-moss-30-threads-2": {
+    "status": "passed",
+    "attempt": 1,
+    "host_seconds": 236.18211722373962,
+    "device_returncode": 0,
+    "missing_ids": [],
+    "reason": "",
+    "raw": "raw/L08-moss-30-threads-2-attempt1"
+  },
+  "L11-L15-qwen": {
+    "status": "passed",
+    "attempt": 1,
+    "host_seconds": 279.75953578948975,
+    "device_returncode": 0,
+    "missing_ids": [],
+    "reason": "",
+    "raw": "raw/L11-L15-qwen-attempt1"
+  },
+  "M01-M07-inference": {
+    "status": "passed",
+    "attempt": 2,
+    "host_seconds": 401.0532443523407,
+    "device_returncode": 0,
+    "missing_ids": [],
+    "reason": "",
+    "raw": "raw/M01-M07-inference-attempt2"
+  },
+  "L16-M08-sequential": {
+    "status": "passed",
+    "attempt": 1,
+    "host_seconds": 1219.8165998458862,
+    "device_returncode": 0,
+    "missing_ids": [],
+    "reason": "",
+    "raw": "raw/L16-M08-sequential-attempt1"
+  },
+  "B01-B03-bandwidth": {
+    "status": "passed",
+    "attempt": 1,
+    "host_seconds": 2.276045799255371,
+    "device_returncode": 0,
+    "missing_ids": [],
+    "reason": "",
+    "raw": "raw/B01-B03-bandwidth-attempt1"
+  }
+}

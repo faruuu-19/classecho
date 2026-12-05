@@ -1,0 +1,5 @@
+BENCHMARK_PROCESS 5460 durations repeat=1
+BENCHMARK_FAILURE {"error":"java.lang.IllegalArgumentException: Duration cases are 5, 10, 15, 25, 30 seconds; 30 seconds \/ 2 threads is L08"}
+METRIC {"id":"BENCHMARK_COMPLETE","group":"metadata","stage":"end","repeat":1,"elapsed_ms":1.605231,"pid":5460,"rss_bytes":93294592,"native_heap_bytes":2603264,"peak_rss_bytes":93294592,"peak_native_heap_bytes":2603264,"available_system_ram_bytes":3229405184}
+BENCHMARK_COMPLETE pid=5460
+Killed 

@@ -1,0 +1,511 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>ClassEcho — Project Presentation</title>
+<style>
+  @page { size: 1280px 720px; margin: 0; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', 'Inter', system-ui, sans-serif;
+    color: #1a2233;
+    background: #eef2fb;
+    font-size: 20px;
+  }
+  .slide {
+    width: 1280px; height: 720px;
+    padding: 56px 72px;
+    box-sizing: border-box;
+    page-break-after: always; break-after: page;
+    background: linear-gradient(135deg, #f6f8fd, #eef3ff);
+    display: flex; flex-direction: column;
+    position: relative;
+  }
+  .slide:last-child { page-break-after: auto; }
+
+  h1 { font-size: 64px; margin: 0 0 18px; letter-spacing: -1.5px; }
+  h2 { font-size: 38px; margin: 0 0 28px; color: #5a4fc2; font-weight: 600; }
+  h3 { font-size: 24px; margin: 0 0 10px; color: #2a3550; }
+  p  { line-height: 1.5; margin: 6px 0; }
+  ul { line-height: 1.55; margin: 8px 0; padding-left: 22px; }
+  li { margin: 4px 0; }
+
+  .subtitle { font-size: 26px; color: #5a6478; margin-top: -4px; }
+  .big-num { font-size: 84px; font-weight: 700; color: #2f7b46; line-height: 1; }
+  .big-num-c { color: #5a4fc2; }
+  .big-num-r { color: #b45a2d; }
+  .muted { color: #6b7488; font-size: 18px; }
+  .small  { font-size: 15px; color: #6b7488; }
+  .mono   { font-family: Consolas, 'Cascadia Code', monospace; font-size: 17px; color: #3a4255; }
+  .code   { background: #f0f4fc; padding: 14px 18px; border-radius: 8px;
+            border-left: 4px solid #6a5acd; font-family: Consolas, monospace;
+            font-size: 16px; line-height: 1.45; color: #2a3550; }
+  .chip   { display: inline-block; padding: 5px 12px; border-radius: 999px;
+            font-size: 15px; font-weight: 600; background: #e7ecf9; color: #43516f; }
+  .chip.g { background:#d8ecd8; color: #226f2c; }
+  .chip.w { background:#f5e1cd; color: #95540a; }
+  .chip.d { background:#e8def7; color: #6a4cb6; }
+  .columns { display: flex; gap: 40px; flex: 1; }
+  .col { flex: 1; }
+  .col-narrow { flex: 1.2; }
+  .col-wide { flex: 1.6; }
+  .card { background: #fff; padding: 18px 22px; border-radius: 12px;
+          border: 1px solid #d8deea; box-shadow: 0 3px 10px #00000008; margin-bottom: 14px; }
+  .card h3 { margin-bottom: 6px; }
+  .card p  { font-size: 17px; }
+  .footnote { position: absolute; bottom: 30px; left: 72px; right: 72px;
+              font-size: 14px; color: #6b7488; padding-top: 14px;
+              border-top: 1px solid #dbdfec; }
+  .slide-num { position: absolute; bottom: 30px; right: 72px;
+               font-size: 14px; color: #8a92a8; }
+  .arch-img { width: 100%; max-height: 480px; object-fit: contain;
+              background: #fff; padding: 8px; border-radius: 10px;
+              border: 1px solid #d8deea; }
+  .center { display: flex; flex-direction: column; justify-content: center; }
+  .tbl { width: 100%; border-collapse: collapse; font-size: 17px; }
+  .tbl th { text-align: left; padding: 8px; background:#e6ebf7; font-weight:600; }
+  .tbl td { padding: 8px; border-top: 1px solid #e2e6f0; }
+  .tbl td.pass { color: #226f2c; font-weight: 600; }
+  .tbl td.warn { color: #95540a; font-weight: 600; }
+</style>
+</head>
+<body>
+
+
+<!-- 1. TITLE -->
+<div class="slide center">
+  <p class="chip d" style="margin-bottom:14px;">EDGE-COMPUTING PROJECT</p>
+  <h1>ClassEcho</h1>
+  <p class="subtitle">On-device lecture transcription, grounded notes, and deadline extraction on a low-cost Android phone</p>
+  <p style="margin-top:40px;font-size:22px;color:#43516f;">
+    No cloud inference · Works on Infinix Hot 10 (X682C, 4 GB RAM)<br>
+    Bilingual English/Urdu ASR + LLM-based note/task extraction<br>
+    Human review gates before any AI output reaches students
+  </p>
+  <div class="footnote">
+    Author: Faryalnet  ·  Repo: github.com/faruuu-19/classecho  ·  APK: classecho-download.vercel.app
+  </div>
+  <div class="slide-num">1 / 14</div>
+</div>
+
+<!-- 2. PROBLEM -->
+<div class="slide">
+  <h2>Problem: deadlines get lost in lecture audio</h2>
+  <div class="columns">
+    <div class="col">
+      <h3>What teachers actually do</h3>
+      <ul>
+        <li>Class lecture contains 5–6 deadline announcements buried in 60 min of instruction.</li>
+        <li>"Quiz next Thursday at 5 PM", "Kal tak assignment jama karwa dein".</li>
+        <li>Students routinely miss or mishear them.</li>
+      </ul>
+    </div>
+    <div class="col">
+      <h3>Gap in existing tools</h3>
+      <ul>
+        <li>Most apps ship audio to a server → privacy, cost, internet dependency.</li>
+        <li>English-only models mis-transcribe Urdu-English code-switching.</li>
+        <li>Most "summarize with AI" products generate fluent text but <strong>cannot ground it</strong> in the source.</li>
+      </ul>
+    </div>
+    <div class="col">
+      <h3>ClassEcho's constraint</h3>
+      <ul>
+        <li><strong>Every AI output must be traceable to verbatim audio.</strong></li>
+        <li><strong>Nothing reaches students without the teacher tapping "Send".</strong></li>
+        <li><strong>Everything works on a 4 GB Android phone, offline.</strong></li>
+      </ul>
+    </div>
+  </div>
+  <div class="slide-num">2 / 14</div>
+</div>
+
+<!-- 3. ARCHITECTURE -->
+<div class="slide">
+  <h2>System architecture</h2>
+  <img class="arch-img" src="04-architecture.png" alt="Architecture">
+  <p class="small" style="margin-top:14px;">5 stages · Capture → Transcribe → Analyze (LLM+rules) → Teacher review → Local delivery / optional Google share</p>
+  <div class="slide-num">3 / 14</div>
+</div>
+
+<!-- 4. ON-DEVICE MODELS -->
+<div class="slide">
+  <h2>Two models running on the phone</h2>
+  <div class="columns">
+    <div class="col">
+      <div class="card">
+        <h3><span class="chip d">ASR</span> MOSS-Transcribe-Diarize</h3>
+        <p class="mono">Q4_K GGUF · 535,272,448 bytes</p>
+        <ul>
+          <li>Code-switched English/Urdu</li>
+          <li>Speaker diarization (S01, S02… window-local)</li>
+          <li>Custom JNI bridge in <code>app/</code></li>
+          <li>SHA-256 verified on first download</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><span class="chip d">LLM</span> Qwen3.5-2B</h3>
+        <p class="mono">Q4_K_M GGUF · 1,280,835,840 bytes</p>
+        <ul>
+          <li>Grammar-constrained JSON output</li>
+          <li>ctx=3072 · n_predict=1024 · threads=4</li>
+          <li><code>enable_thinking=false</code></li>
+          <li>Custom JNI bridge in <code>llm/</code></li>
+        </ul>
+      </div>
+    </div>
+    <div class="col">
+      <div class="card">
+        <h3>Engineering: isolation + memory</h3>
+        <ul>
+          <li>Two JNI libs ship <strong>private ggml symbols</strong> (exports.map) — MOSS and llama.cpp never call each other's ggml.</li>
+          <li>Only one engine loaded at a time; released after each pipeline stage.</li>
+          <li>Weights memory-mapped; CPU weight repacking disabled (saves one extra model-sized allocation).</li>
+          <li>16 kHz mono PCM · ~115 MB/hour stored locally.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Why quantization matters</h3>
+        <ul>
+          <li>1.82 GB total — a 4 GB phone can hold both.
+
+          <li>FP16 + dotprod ARMv8.2 instructions verified on target.</li>
+          <li>Measured 28 s clip → MOSS load 3.8 s, inference ≈252 s (~8.9× real-time).</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="slide-num">4 / 14</div>
+</div>
+
+<!-- 5. PIPELINE & CHECKPOINTS -->
+<div class="slide">
+  <h2>Pipeline: checkpoints, not reruns</h2>
+  <div class="columns">
+    <div class="col">
+      <h3>Atomic commits</h3>
+      <div class="code">
+for window in windows:
+    segments = MOSS.run(window)
+    db.transaction:
+        insert segments
+        mark window done
+
+# Process kill at window 7?
+# Resume: windows 1–6 already done.
+      </div>
+    </div>
+    <div class="col">
+      <h3>Same pattern at the analysis stage</h3>
+      <div class="code">
+for chunk in chunks:
+    raw = Qwen.run(chunk)
+    validated = Pipeline.validate(raw)
+    db.transaction:
+        insert unit(idx, payload)
+        mark unit done
+
+# Reopening the lecture reuses
+# completed units; only new chunks run.
+      </div>
+    </div>
+    <div class="col">
+      <h3>Why this matters on mobile</h3>
+      <div class="card">
+        <ul>
+          <li>Foreground services are bounded by Android 15's <strong>6-hour background-media window</strong>.</li>
+          <li>User can kill the app, run out of RAM, reboot.</li>
+          <li>"Continue" resumes exactly where it left off.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Tested on device</h3>
+        <ul>
+          <li>testCheckpointAtomicityAndUniqueKeys</li>
+          <li>testAnalysisCheckpointsAreReused</li>
+          <li>testScannerRepairsOldFallbackCandidates</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="slide-num">5 / 14</div>
+</div>
+
+<!-- 6. GROUNDING -->
+<div class="slide">
+  <h2>Source-grounded evidence: why you can trust the output</h2>
+  <div class="columns">
+    <div class="col-narrow">
+      <h3>Three defense layers</h3>
+      <div class="card">
+        <h3>1. Quote must appear verbatim</h3>
+        <p>Pipeline.validate() rejects any quote that does not literally appear in the cited source segment (or normalize from it).</p>
+      </div>
+      <div class="card">
+        <h3>2. Model dates must match source</h3>
+        <p>A model-generated <code>due_date</code> that does not match the source is replaced with the verbatim source quote, flagged for human review.</p>
+      </div>
+      <div class="card">
+        <h3>3. Clock normalization</h3>
+        <p>"five P M" → 17:00 · "5:00 PM" → 17:00 · "17:00" → 17:00. Spoken and written times both ground to the same instant.</p>
+      </div>
+    </div>
+    <div class="col-wide">
+      <h3>Example — bilingual announcement</h3>
+      <div class="code">
+Input (one audio segment):
+  "Kal tak assignment jama karva de,
+   next Friday ko quiz hoga laazmi."
+
+Bilingual clause splitter:
+  clause 1: "Kal tak assignment jama karva de."
+  clause 2: "next Friday ko quiz hoga laazmi."
+
+Tasks (draft state, both flagged ambiguous):
+  - title: "assignment", due_phrase: "Kal tak assignment
+    jama karva de."
+  - title: "quiz", due_phrase: "next Friday ko quiz
+    hoga laazmi."
+
+Teacher picks:  "Kal" = tomorrow · "next Friday" = Dec 4.
+Approved → reminder scheduled with absolute instant.
+      </div>
+    </div>
+  </div>
+  <div class="slide-num">6 / 14</div>
+</div>
+
+<!-- 7. PRIVACY INVARIANTS -->
+<div class="slide">
+  <h2>Privacy invariants</h2>
+  <div class="columns">
+    <div class="col">
+      <h3>What never happens</h3>
+      <ul>
+        <li>No inference ever leaves the phone.</li>
+        <li>No background upload of audio.</li>
+        <li>No AI output auto-shares.</li>
+        <li>No student email sent without teacher preview + Send.</li>
+        <li>No refresh token written to disk.</li>
+      </ul>
+    </div>
+    <div class="col">
+      <h3>What is stored where</h3>
+      <ul>
+        <li><strong>PCM audio</strong> → app-private files/<br>(no permission prompt, sandboxed from other apps)</li>
+        <li><strong>Transcript + tasks</strong> → app-private SQLite.</li>
+        <li><strong>Google tokens</strong> → held in memory only.</li>
+        <li><strong>Exports (.md/.json/.ics)</strong> → read-only ContentProvider; receiving app owns its copy.</li>
+      </ul>
+    </div>
+    <div class="col">
+      <h3>Adversarial scenarios</h3>
+      <ul>
+        <li>Another app reads my DB → can't, no permission.</li>
+        <li>Student receives an unreviewed date → impossible, gate blocks it.</li>
+        <li>Account switching leaks jobs → isolated by selected account.</li>
+        <li>Audit trail → every task has exact source segment + quote.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="slide-num">7 / 14</div>
+</div>
+
+<!-- 8. TESTING -->
+<div class="slide">
+  <h2>Testing: 51/51 on-device + host suites + lint</h2>
+  <table class="tbl">
+    <tr><th>Suite</th><th>Framework</th><th>Tests</th><th>Result</th></tr>
+    <tr><td>SQLite DDL</td><td>Python unittest</td><td>5</td><td class="pass">5 / 5 pass ✅</td></tr>
+    <tr><td>Logic (date parsing, clause split)</td><td>Java (host)</td><td>54 assertions</td><td class="pass">all pass ✅</td></tr>
+    <tr><td>Boundary (Unicode, leap-day, partial frames)</td><td>Java (host)</td><td>—</td><td class="pass">all pass ✅</td></tr>
+    <tr><td>ModelFiles (download integrity)</td><td>Java (host)</td><td>—</td><td class="pass">all pass ✅</td></tr>
+    <tr><td><strong>On-device instrumentation</strong></td><td>Android JUnit + actual MOSS/Qwen</td><td><strong>51</strong></td><td class="pass"><strong>51 / 51 pass ✅</strong></td></tr>
+    <tr><td>Android Lint</td><td>gradle</td><td>—</td><td class="pass">0 errors, 23 warnings ✅</td></tr>
+  </table>
+  <div class="code" style="margin-top:18px;">
+    $ adb shell am instrument -w -r org.classecho.app.test/...<br>
+    OK (51 tests)
+  </div>
+  <div class="slide-num">8 / 14</div>
+</div>
+
+<!-- 9. TEST COVERAGE MAP -->
+<div class="slide">
+  <h2>What the 51 on-device tests cover</h2>
+  <div class="columns">
+    <div class="col">
+      <h3>Recording &amp; background</h3>
+      <ul>
+        <li>Microphone keeps capturing after Home</li>
+        <li>JobScheduler survives process kill</li>
+        <li>Notification taps open lecture</li>
+        <li>Loading UI lifecycle</li>
+      </ul>
+    </div>
+    <div class="col">
+      <h3>Native inference on-device</h3>
+      <ul>
+        <li>testOfflineMOSSNativeInference</li>
+        <li>testQwenNativeGrammar</li>
+        <li>testQwenNativeCompleteDate</li>
+        <li>testQwenExtractionFromSavedMossTranscript</li>
+        <li testPinnedModelImportAndCorruptionRejection</li>
+      </ul>
+    </div>
+    <div class="col">
+      <h3>Workflow &amp; gating</h3>
+      <ul>
+        <li>No reviewed date → Classroom export refused</li>
+        <li>Approval required before reminder</li>
+        <li>Stale drafts block re-send</li>
+        <li>Cross-account isolation</li>
+        <li>Idempotent Gmail queueing</li>
+      </ul>
+    </div>
+  </div>
+  <p class="small" style="margin-top:30px;">Includes real model inference inside instrumentation tests — not mocked transport.</p>
+  <div class="slide-num">9 / 14</div>
+</div>
+
+<!-- 10. PERFORMANCE -->
+<div class="slide">
+  <h2>Performance: honest numbers</h2>
+  <div class="columns">
+    <div class="col">
+      <div class="card">
+        <h3>Benchmark clip</h3>
+        <p class="mono">28.26 s of 16 kHz mono PCM<br>English / Urdu bilingual</p>
+      </div>
+      <div class="card">
+        <h3>Each stage<br>(Infinix Hot 10)</h3>
+        <table class="tbl">
+          <tr><td>MOSS load</td><td>3.76 s</td></tr>
+          <tr><td>MOSS inference</td><td>251.88 s</td></tr>
+          <tr><td style="padding-left:20px;" class="muted">≈ 8.9× real-time</td><td></td></tr>
+          <tr><td>Qwen load</td><td>~4 s</td></tr>
+          <tr><td>Qwen extraction</td><td>~96 s</td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="col">
+      <h3>What this means</h3>
+      <div class="card">
+        <ul>
+          <li>1 hour of lecture → ~9 hours of transcription.</li>
+          <li>This is <strong>functional, not real-time</strong>. Teachers should stop-and-process after each class.</li>
+          <li>Quantization enables running two models; it does not make this approach fast.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Why is this OK here?</h3>
+        <ul>
+          <li>Beats cloud uploads of full-class audio.</li>
+          <li>No network dependency.</li>
+          <li>Checkpoints let you close and reopen.</li>
+          <li>UI surfaces progress and time estimates.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Honest limitation</h3>
+        <p>Not yet suitable for transcribing multiple lectures back-to-back on this phone class. Documented in README §Remaining boundaries.</p>
+      </div>
+    </div>
+  </div>
+  <div class="slide-num">10/14</div>
+</div>
+
+<!-- 11. LIMITATIONS -->
+<div class="slide">
+  <h2>Limitations we are honest about</h2>
+  <div class="columns">
+    <div class="col">
+      <ul>
+        <li><strong>Heuristic extraction</strong> — some deadlines will be missed, some non-events will be flagged.</li>
+        <li><strong>Literal grounding only</strong> — verifies quote-presence, not semantic correctness.</li>
+        <li><strong>No neural noise reduction</strong> — sensitive to mic placement and room noise.</li>
+        <li><strong>Speaker ID is window-local</strong>, not cross-lecture identification.</li>
+      </ul>
+    </div>
+    <div class="col">
+      <ul>
+        <li><strong>Android background limits</strong> — battery OEM optimizations can delay alarms; force-stop kills reminders till next launch.</li>
+        <li><strong>Roman-Urdu display</strong> — ICU transliteration is approximate, not translation.</li>
+        <li><strong>Qwen sometimes returns zero tasks</strong> on short bilingual input → rule-based fallback fills the gap.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="card" style="margin-top:30px;">
+    <h3>Why surface these openly in the README</h3>
+    <p>A teacher should not trust the system more than is justified. Documented boundaries are a feature, not a confession — they tell the teacher <em>where to look first</em>.</p>
+  </div>
+  <div class="slide-num">11/14</div>
+</div>
+
+<!-- 12. LIVE DEMO -->
+<div class="slide">
+  <h2>Live demo sequence</h2>
+  <div class="columns">
+    <div class="col">
+      <h3>On the phone</h3>
+      <ol style="line-height:1.6;">
+        <li>Open ClassEcho (models already verified).</li>
+        <li>Record ~30 s of bilingual speech:<br><em>"Quiz is on December 4 at 5 PM. Kal tak assignment jama karwa dein."</em></li>
+        <li>Tap <strong>Stop &amp; process</strong>.</li>
+        <li>Watch transcript + progress through windows.</li>
+        <li>Notes appear (Qwen-grounded).</li>
+        <li>Two deadline drafts flagged with calendar icons.</li>
+      </ol>
+    </div>
+    <div class="col">
+      <h3>On review tab</h3>
+      <ol style="line-height:1.6;">
+        <li>Open "Quiz" draft → "Dec 4 ambiguous?" shows.</li>
+        <li>Pick Dec 4 → state <code>approved</code> → reminder scheduled.</li>
+        <li>Open "Assignment" draft → "Kal" = tomorrow chosen.</li>
+        <li>Try "Share" before approving → blocked.</li>
+        <li>Approve → .ics exported with both events.</li>
+      </ol>
+    </div>
+  </div>
+  <div class="code" style="margin-top:24px;">
+    Duration of this demo sequence: ~2 min recording + ~4 min inference on phone.
+    Have audio + lecture pre-recorded in case of hiccups.
+  </div>
+  <div class="slide-num">12/14</div>
+</div>
+
+<!-- 13. RUBRIC MAPPING -->
+<div class="slide">
+  <h2>Against the 100-mark rubric</h2>
+  <table class="tbl">
+    <tr><th>Rubric criterion</th><th>What we deliver</th><th>Status</th></tr>
+    <tr><td>System Design &amp; Architecture</td><td>2 JNI modules with private ggml symbols · SQLite v3 migrations · Foreground services · Outbox reconciliation · Diagram (slide 3)</td><td class="pass">✓</td></tr>
+    <tr><td>Implementation &amp; Functionality</td><td>Record → Transcribe → Notes → Deadlines → Review → Remind · Export (.md/.json/.ics) · Optional Classroom/Gmail</td><td class="pass">✓</td></tr>
+    <tr><td>Testing, Performance &amp; Evaluation</td><td>51/51 on-device · 5 SQLite · 3 Java suites · Lint 0 errors · Real benchmark numbers</td><td class="pass">✓</td></tr>
+    <tr><td>IEEE Report &amp; GitHub</td><td>6-page IEEE paper · github.com/faruuu-19/classecho (public)</td><td class="pass">✓</td></tr>
+    <tr><td>Project Presentation</td><td>14-slide deck (this file)</td><td class="pass">✓</td></tr>
+    <tr><td>Live demonstration</td><td>Rehearsed 2-record-review sequence on phone (slide 12)</td><td class="pass">✓</td></tr>
+  </table>
+  <div class="slide-num">13/14</div>
+</div>
+
+<!-- 14. CLOSING -->
+<div class="slide center">
+  <h1 style="font-size:54px;">Takeaways</h1>
+  <ul style="font-size:26px;max-width:1000px;">
+    <li>Offline classroom assistant on a 4 GB phone — feasible with care at three layers: <strong>model choice</strong>, <strong>engineering</strong> (sequential loading, isolated JNI, mmap, checkpoints), <strong>UI</strong> (gates, grounding, deterministic alarms).</li>
+    <li>Teacher stays in control. AI is a <em>drafting</em> tool, not a <em>publishing</em> tool.</li>
+    <li>51/51 on-device + 5 SQLite + 3 Java suites + 0-error lint is reproducible evidence, not a claim.</li>
+  </ul>
+  <p class="muted" style="margin-top:36px;font-size:22px;">
+    Repository: <span class="mono">github.com/faruuu-19/classecho</span><br>
+    APK download: <span class="mono">classecho-download.vercel.app</span><br>
+    SHA-256: <span class="mono" style="font-size:14px;">d3363d0f68c0df5c72e7aeb0df82a5abd763dca1b6193f82c012d116a26bf6e3</span>
+  </p>
+  <div class="footnote">Thank you. Questions?</div>
+  <div class="slide-num">14/14</div>
+</div>
+
+</body>
+</html>

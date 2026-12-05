@@ -1,0 +1,9 @@
+BENCHMARK_PROCESS 3074 moss-lifecycle repeat=1
+[mt I] CPU threads: 4
+[mt I] backend: CPU
+[mt I] loaded /data/local/tmp/classecho-edge-performance/moss-transcribe-q4_k.gguf: 684 tensors, 47 kv (backend=CPU)
+METRIC {"id":"L02","group":"moss","stage":"model_load","repeat":1,"elapsed_ms":797.531693,"pid":3074,"rss_bytes":632582144,"native_heap_bytes":548607248,"peak_rss_bytes":632582144,"peak_native_heap_bytes":548607248,"available_system_ram_bytes":2701389824}
+METRIC {"id":"L10","group":"moss","stage":"model_unload","repeat":1,"elapsed_ms":85.403692,"pid":3074,"rss_bytes":94404608,"native_heap_bytes":2240216,"peak_rss_bytes":632582144,"peak_native_heap_bytes":548607248,"available_system_ram_bytes":3238518784}
+BENCHMARK_SUCCESS {"group":"moss-lifecycle","repeat":1}
+METRIC {"id":"BENCHMARK_COMPLETE","group":"metadata","stage":"end","repeat":1,"elapsed_ms":887.097231,"pid":3074,"rss_bytes":94404608,"native_heap_bytes":2299560,"peak_rss_bytes":632582144,"peak_native_heap_bytes":548607248,"available_system_ram_bytes":3238518784}
+BENCHMARK_COMPLETE pid=3074

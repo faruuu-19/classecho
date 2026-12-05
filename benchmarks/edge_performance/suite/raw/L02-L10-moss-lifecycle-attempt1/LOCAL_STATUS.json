@@ -1,0 +1,17 @@
+{
+  "case": "L02-L10-moss-lifecycle",
+  "status": {
+    "status": "failed",
+    "attempt": 1,
+    "host_seconds": 1.6677711009979248,
+    "device_returncode": 0,
+    "missing_ids": [
+      "L02",
+      "L10"
+    ],
+    "reason": "",
+    "raw": "raw/L02-L10-moss-lifecycle-attempt1"
+  },
+  "console_log_preserved": true,
+  "progress_pull_returncode": 0
+}

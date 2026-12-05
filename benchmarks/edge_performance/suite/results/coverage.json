@@ -1,0 +1,7 @@
+{
+  "target_count": 27,
+  "observed_target_count": 27,
+  "missing_target_ids": [],
+  "all_target_ids_present": true,
+  "note": "A presence check is not a completion flag. The runner still requires returncode 0, BENCHMARK_SUCCESS, and successful raw-file pulls. Diagnostic pipeline IDs are supplementary. L13 aliases L12 and is not additive."
+}

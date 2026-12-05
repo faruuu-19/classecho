@@ -1,0 +1,14 @@
+{
+  "case": "L11-L15-qwen",
+  "status": {
+    "status": "passed",
+    "attempt": 1,
+    "host_seconds": 279.75953578948975,
+    "device_returncode": 0,
+    "missing_ids": [],
+    "reason": "",
+    "raw": "raw/L11-L15-qwen-attempt1"
+  },
+  "console_log_preserved": true,
+  "progress_pull_returncode": 0
+}

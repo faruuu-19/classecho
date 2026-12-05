@@ -8,6 +8,7 @@ public final class LocalLlm {
     public static native int tokens(long handle, String prompt);
     public static native String generate(long handle, String prompt);
     public static native String composeEmail(long handle, String prompt);
+    public static native String performance();
     public static native String composeEvents(long handle, String prompt, long[] eventIds);
     public static native void cancel();
     public static native void close(long handle);
